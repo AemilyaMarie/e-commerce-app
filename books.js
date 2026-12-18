@@ -1,6 +1,6 @@
-function renderBooks(filter) {
+async function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
-  const books = getBooks()
+  const books = await getBooks();
   console.log(books)
   
   if (filter === "LOW_TO_HIGH") {
@@ -9,7 +9,7 @@ function renderBooks(filter) {
   else if (filter === "HIGH_TO_LOW") {
     books.sort((a, b) =>(b.salePrice || b.originalPrice) - (a.salePrice || a.originalPrice));
   }
-  else if (filter === "RATING") {
+  else if (filter === "rating") {
     books.sort((a, b) => b.rating - a.rating);
   }
 
@@ -33,8 +33,6 @@ function renderBooks(filter) {
         <div class="book__price">
       ${priceHTML(book.originalPrice, book.salePrice)}
       </div>
-  <span>$${book.originalPrice.toFixed(2)}</span>
-</div>
 </div>`
 })
 .join("")
@@ -43,9 +41,9 @@ console.log(booksHtml)
 booksWrapper.innerHTML = booksHtml
 }
 
-function PriceHTML(originalPrice, salePrice) {
+function priceHTML(originalPrice, salePrice) {
   if (!salePrice) {
-    return `${originalPrice.toFixed(2)}`
+    return `$${originalPrice.toFixed(2)}`
   }
   
   return `<span class="book__price--normal">$${originalPrice.toFixed(2)}</span> $${salePrice.toFixed(2)}`
@@ -91,7 +89,7 @@ function getBooks() {
       originalPrice: 49.95,
       salePrice: 14.95,
       rating: 4.5,
-      })
+      },
       {
       id: 2,
       title: "Atomic Habits",
